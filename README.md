@@ -11,8 +11,17 @@ Find and set up a DTECH IOT9031 (RS232/RS485/RS422 to Ethernet) from a Mac. DTEC
 
 The adapter's address doesn't need to match your Mac's. The Mac's network port does need an address of its own.
 
-## 1. Find it
 
+If macOS offers to install developer tools, accept and run it again. If it asks about incoming or local network connections, click Allow.
+
+Paste everything it prints here.
+
+## 1. Find it
+Download dtech_iot9031.py to your Downloads folder.
+Connect the adapter straight to the Mac, with its own power supply plugged in. The Mac's Ethernet port won't power it.
+Check that the adapter's power light and Ethernet port lights are on.
+Leave the Mac's Ethernet on the manual address you set. Turn off any VPN.
+Open Terminal and run:
 ```
 python3 dtech_iot9031.py find
 ```
