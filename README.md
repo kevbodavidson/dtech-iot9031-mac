@@ -11,24 +11,30 @@ Find and set up a DTECH IOT9031 (RS232/RS485/RS422 to Ethernet) from a Mac. DTEC
 
 The adapter's address doesn't need to match your Mac's. The Mac's network port does need an address of its own.
 
+## 1. Reset the adapter
 
-If macOS offers to install developer tools, accept and run it again. If it asks about incoming or local network connections, click Allow.
+1. Unplug its power.
+2. Keep the reset button pressed as you plug the power back in, and let go after about 5 seconds. ([DTECH product page](https://www.dtechdmi.com/rs485-rs422-rs232-serial-ethernet-converter-product/))
 
-Paste everything it prints here.
+## 2. Put your Mac on its network
 
-## 1. Find it
-Download dtech_iot9031.py to your Downloads folder.
-Connect the adapter straight to the Mac, with its own power supply plugged in. The Mac's Ethernet port won't power it.
-Check that the adapter's power light and Ethernet port lights are on.
-Leave the Mac's Ethernet on the manual address you set. Turn off any VPN.
-Open Terminal and run:
+Do this if the adapter is plugged straight into the Mac.
+
+1. Go to **System Settings → Network → your Ethernet adapter → Details → TCP/IP**.
+2. Set **Configure IPv4** to **Manually**, IP `192.168.168.10`, mask `255.255.255.0`, router blank. Leave Wi-Fi on.
+3. Optional: see if your adapter has a web page. Open `http://192.168.168.55`. [DTECH's serial server manual](https://www.dtechelectronics.com/uploadfile/attachment/a42da54fe9d06afd809aea56f8dff797.pdf) gives `admin` as both the username and password. That manual doesn't name the IOT9031, and it also mentions `192.168.200.200`. If the first address fails, try that one with your Mac set to `192.168.200.10`.
+
+**No web page? That's normal.** Neither address loaded on our IOT9031. Carry on to step 3, which finds the adapter whatever its address is.
+
+## 3. Find it
+
 ```
 python3 dtech_iot9031.py find
 ```
 
 This only reads. After a reset, ours was at `192.168.1.200` with its RS232 port **off**.
 
-## 2. Set it up
+## 4. Set it up
 
 Pick a free address on your network:
 
@@ -46,9 +52,9 @@ To put the old settings back:
 python3 dtech_iot9031.py undo
 ```
 
-Then plug the adapter into your router or switch, and reserve its address in your router.
+Then plug the adapter into your router or switch, reserve its address in your router, and set the Mac's Ethernet back to **Using DHCP**.
 
-## 3. Home Assistant with a Monoprice 6-zone amp
+## 5. Home Assistant with a Monoprice 6-zone amp
 
 Add the **Monoprice 6-Zone Amplifier** integration with this as the port:
 
@@ -69,7 +75,7 @@ A reply containing `>11` means it works. If it connects but nothing comes back, 
 - Check the power and Ethernet lights.
 - Turn off any VPN.
 - Allow incoming or local network connections if macOS asks.
-- To factory reset, hold the reset button while plugging in the power, and let go after about 5 seconds.
+- Reset the adapter again (step 1).
 
 ## Security
 
